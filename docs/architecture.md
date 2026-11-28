@@ -13,19 +13,18 @@ src/
     HeroLab.tsx             shell: header, view switcher, docked panel, ?hero routing
     registry.ts             heroes = [{ id:'dither', component, applyUrlParams }]
     LabToolbarTitle.tsx     the title block every view's toolbar shares
-    TemplateGallery.tsx     Templates view — artboards per template × width
+    TemplateGallery.tsx     Canvas view — artboards per template × width
     PreviewCanvas.tsx       Breakpoints view — real iframes at device widths
-    LayerExplorer.tsx       Layers view — the scene taken apart
+    LayerExplorer.tsx       Recipe view — the scene taken apart, step by step
   heroes/
     dither/
       DitherHero.tsx        the scene (dot field, warp reveal, copy block)
       ditherStore.ts        state, hero + scene templates (useSyncExternalStore)
-      DitherPanel.tsx       the control panel body
+      DitherPanel.tsx       the Design Panel body (lab/DesignPanel.tsx is the docked shell)
       urlParams.ts          reads URL params into the store pre-mount
   components/
     BrandMark.tsx           the generative Hero Lab logo (lab toolbars only)
     SiteFooter.tsx          author / colophon footer (Live view only)
-    playground/             TextInspectorPanel, PaletteColorPicker, selection hooks
   content/presets.ts        header brand + nav, swappable
 ```
 
@@ -56,7 +55,7 @@ that it degraded to a muddy coloured box.
 
 **One `<Dithering>` is one WebGL context, and browsers cap a page at roughly 16.** Past
 that, canvases silently fail to acquire one. The mark is therefore spent in exactly one
-place: the lab toolbar shared by Templates, Breakpoints and Layers, of which one view is
+place: the lab toolbar shared by Canvas, Breakpoints and Recipe, of which one view is
 mounted at a time.
 
 It is deliberately *not* the demo brand's mark. ACME's logo (`LabHeader` in `HeroLab.tsx`)
@@ -101,9 +100,9 @@ pushes to main and on every PR.
 
 ## Notes
 
-- State is in-memory only. A reload resets to the Dither defaults.
+- `localStorage` keeps only whether the panel is open and the last view. The look lives in the address bar: the lab rewrites `?look=` as you tune, so a reload or a shared link opens the same look. Reset restores a template as authored.
 - Content is deliberately neutral (ACME placeholder) and swappable via
   `src/content/presets.ts` — Dither began as a hero in a devtools homepage exploration.
-- The Layers view always builds on the Fine Grain template, whatever is selected elsewhere.
-  Full Bleed and Problem already ship a pixel grid and a tile renderer, so starting there
-  means the first few steps toggle settings that are visually already on.
+- The Recipe view (internal id `layers`) takes the selected template apart from a bare
+  scene. Steps the template does not use are hidden. The steps are specified in
+  `docs/specs/2026-11-24-recipe-steps.md`.

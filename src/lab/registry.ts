@@ -11,8 +11,9 @@ export interface HeroEntry {
   tagline: string
   engine: 'shader' | '3d' | 'gradient'
   component: ComponentType
-  /** Mutate the hero's store from URL params BEFORE React mounts. */
-  applyUrlParams?: (params: URLSearchParams) => void
+  /** Mutate the hero's store from URL params BEFORE React mounts. Returns
+   *  true when the URL carried a whole look (a share link). */
+  applyUrlParams?: (params: URLSearchParams) => boolean
 }
 
 export const heroes: HeroEntry[] = [

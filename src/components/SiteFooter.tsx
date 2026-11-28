@@ -16,25 +16,25 @@ export default function SiteFooter() {
     <footer className="border-t border-t-border bg-t-bg">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 xl:px-16 py-16 sm:py-20">
         <div className="max-w-[68ch] flex flex-col gap-5">
-          <p className="text-[15px] sm:text-base leading-relaxed text-t-body">
+          <p className="text-hero-footer sm:text-base leading-relaxed text-t-body">
             Built by{' '}
             <a
               href="https://glebstroganov.com"
-              className="font-semibold text-t-headline no-underline hover:underline underline-offset-4"
+              className="font-semibold text-t-headline underline decoration-t-border-strong hover:decoration-current underline-offset-4"
             >
               Gleb Stroganov
             </a>
             , design engineer at{' '}
             <a
               href="https://evilmartians.com/martians/gleb-stroganov"
-              className="text-t-headline no-underline hover:underline underline-offset-4"
+              className="text-t-headline underline decoration-t-border-strong hover:decoration-current underline-offset-4"
             >
               Evil Martians
             </a>
             .
           </p>
 
-          <p className="text-[15px] sm:text-base leading-relaxed text-t-body">
+          <p className="text-hero-footer sm:text-base leading-relaxed text-t-body">
             <span className="text-t-headline">Hero Lab</span> is a playground for hero
             sections — a WebGL dithering shader with every parameter wired to a live
             control, breakpoint previews, and template artboards. Built to answer a narrow
@@ -43,18 +43,18 @@ export default function SiteFooter() {
             code.
           </p>
 
-          <p className="text-[15px] sm:text-base leading-relaxed text-t-body">
+          <p className="text-hero-footer sm:text-base leading-relaxed text-t-body">
             The shader itself is{' '}
             <a
               href="https://github.com/paper-design/shaders"
-              className="text-t-headline no-underline hover:underline underline-offset-4"
+              className="text-t-headline underline decoration-t-border-strong hover:decoration-current underline-offset-4"
             >
               @paper-design/shaders
             </a>{' '}
             by{' '}
             <a
               href="https://paper.design"
-              className="text-t-headline no-underline hover:underline underline-offset-4"
+              className="text-t-headline underline decoration-t-border-strong hover:decoration-current underline-offset-4"
             >
               Paper Design
             </a>{' '}
@@ -62,14 +62,14 @@ export default function SiteFooter() {
             their work, not a replacement for it.
           </p>
 
-          <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-2">
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-2">
             {LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[15px] text-t-body underline underline-offset-4 decoration-t-border-strong hover:text-t-headline hover:decoration-current transition-colors"
+                className="text-hero-footer text-t-body underline underline-offset-4 decoration-t-border-strong hover:text-t-headline hover:decoration-current transition-colors"
               >
                 {link.label}
               </a>
